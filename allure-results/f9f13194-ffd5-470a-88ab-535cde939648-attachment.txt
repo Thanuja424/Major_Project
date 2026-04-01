@@ -1,0 +1,12 @@
+>>> Starting Suite: 2026-03-30_13-36
+>>> Test: 1 Started.
+Total courses found: 6
+Course: Introduction to HTML, CSS, & JavaScript
+Rating: 4.4
+Duration: Beginner · Course · 1 - 4 Weeks
+----------------------------------
+Course: Meta Full Stack Developer: Front-End & Back-End from Scratch
+Rating: 4.7
+Duration: Beginner · Specialization · 3 - 6 Months
+----------------------------------
+>>> Test: 1 Done closed.

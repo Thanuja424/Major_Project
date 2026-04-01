@@ -1,0 +1,6 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","8143","Test 2:Extract Language and Level counts","chromium","2026-03-30","passed","2026-03-30","Coursera Automation Suite","Identify_Courses.spec.ts","",""
+"","1752","get started link","chromium","2026-03-30","passed","2026-03-30","","example.spec.ts","",""
+"","21068","Test 3:Verify Coursera Campus Form Validation","chromium","2026-03-30","passed","2026-03-30","Coursera Automation Suite","Identify_Courses.spec.ts","",""
+"","2453","has title","chromium","2026-03-30","passed","2026-03-30","","example.spec.ts","",""
+"","11533","Test 1:Searching and Extracting Details","chromium","2026-03-30","passed","2026-03-30","Coursera Automation Suite","Identify_Courses.spec.ts","",""
