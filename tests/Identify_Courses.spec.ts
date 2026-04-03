@@ -4,6 +4,7 @@ import { NavigationPage } from '../Pages/First_test.ts';
 import { navLocators } from '../Locators/First_Navigate.ts';
 import { CourseraHome } from '../Pages/Second_test.ts';
 import { CampusPage } from '../Pages/Third_test.ts';
+import { getValidFormData,getInvalidFormData } from '../utils/formData.ts';
 
 test.describe('Coursera Automation Suite', () => {
     let timestamp: string;
@@ -27,6 +28,7 @@ test.describe('Coursera Automation Suite', () => {
         const navigation = new NavigationPage(page);
 
         await navigation.searchCourse('web development');
+        await page.screenshot({ path: `./screenshots/Searched Page_${timestamp}.png` });  
         await navigation.applyFilter(navLocators.languageDropdown, 'English');
         await navigation.applyFilter(navLocators.levelDropdown, 'Beginner');
         
@@ -34,6 +36,7 @@ test.describe('Coursera Automation Suite', () => {
         // consider waiting for a specific locator instead for better stability.
         await page.waitForTimeout(3000); 
         await navigation.getCourseDetails();
+        await page.screenshot({ path: `./screenshots/Applied filter page_${timestamp}.png` });  
     });
 
     test('Test 2:Extract Language and Level counts', { tag: '@extract' }, async ({ page }) => {
@@ -45,7 +48,7 @@ test.describe('Coursera Automation Suite', () => {
         await home.search('Language Learning');
 
         const languages = await search.extractAllFilterCounts('Language');
-
+        await page.screenshot({ path: `./screenshots/Language Search_${timestamp}.png` }); 
         const levels = await search.extractAllFilterCounts('Level');
 
         console.log('Available Languages:', languages);
@@ -60,20 +63,7 @@ test.describe('Coursera Automation Suite', () => {
 
         // Sub-test: Invalid Email
         await test.step('Validate invalid email error', async () => {
-            await campus.fillContactForm({
-                firstName: 'Test',
-                lastName: 'User',
-                email: 'invalid-email@',
-                phone: '1234567890',
-                instType: 'University/4 Year College',
-                instName: 'Test University',
-                jobRole: 'Professor',
-                dept: 'Teaching/Faculty/Research',
-                needs: 'Get in touch with sales',
-                learners: '101-500',
-                country: 'India',
-                state: 'Delhi'
-            });
+            await campus.fillContactForm(getInvalidFormData());
             await campus.submitForm();
             await campus.verifyEmailErrorVisible();
             await page.screenshot({ path: `./screenshots/InvalidEmail_${timestamp}.png` });
@@ -82,20 +72,7 @@ test.describe('Coursera Automation Suite', () => {
         // Sub-test: Valid Submission
         await test.step('Validate successful form submission', async () => {
             await page.reload();
-            await campus.fillContactForm({
-                firstName: 'Ajay',
-                lastName: 'Chand',
-                email: 'ajay009@global.com',
-                phone: '9876543210',
-                instType: 'University/4 Year College',
-                instName: 'Global University',
-                jobRole: 'Professor',
-                dept: 'Teaching/Faculty/Research',
-                needs: 'Get in touch with sales',
-                learners: '101-500',
-                country: 'India',
-                state: 'Delhi'
-            });
+            await campus.fillContactForm(getValidFormData());
             await campus.submitForm();
             await page.waitForTimeout(5000);
             await expect(page.getByText('Thank you', { exact: false })).toBeVisible();
